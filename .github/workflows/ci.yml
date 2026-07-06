@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pyyaml
+      - name: Lint the example vault (structural invariants)
+        run: python examples/systems-thinking-cards/scripts/build_index.py --check-only
+      - name: Example vault scaffolding matches the toolkit
+        run: python scripts/check_drift.py examples/systems-thinking-cards
+      - name: Spawner smoke test (spawn a fresh vault, lint it empty)
+        run: |
+          python scripts/new_vault.py /tmp/smoke-cards \
+            --name smoke-cards --domain smoke-testing \
+            --description "CI smoke-test vault." --no-git
+          python /tmp/smoke-cards/scripts/build_index.py --vault-root /tmp/smoke-cards

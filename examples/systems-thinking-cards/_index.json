@@ -1,0 +1,219 @@
+{
+  "vault": {
+    "name": "systems-thinking-cards",
+    "domain": "systems-thinking",
+    "scaffolding_version": 1,
+    "generated_at": "2026-07-06T22:57:26+00:00"
+  },
+  "stats": {
+    "card_count": 5,
+    "by_status": {
+      "draft": 1,
+      "stable": 4
+    },
+    "by_framing": {
+      "discussion": 1,
+      "reference": 4
+    }
+  },
+  "cards": [
+    {
+      "slug": "balancing-loop",
+      "title": "Balancing loop",
+      "domain": "systems-thinking",
+      "framing": "reference",
+      "status": "stable",
+      "created": "2026-07-06",
+      "last_reviewed": "2026-07-06",
+      "version": 1,
+      "tags": [
+        "loop-type"
+      ],
+      "links": {
+        "prerequisite": [],
+        "specialization": [
+          "feedback-loop"
+        ],
+        "contrast": [
+          "reinforcing-loop"
+        ],
+        "application-of": [],
+        "superseded-by": [],
+        "see-also": []
+      },
+      "cross_vault": [],
+      "sources_count": 2
+    },
+    {
+      "slug": "feedback-loop",
+      "title": "Feedback loop",
+      "domain": "systems-thinking",
+      "framing": "reference",
+      "status": "stable",
+      "created": "2026-07-06",
+      "last_reviewed": "2026-07-06",
+      "version": 1,
+      "tags": [
+        "foundational"
+      ],
+      "links": {
+        "prerequisite": [
+          "stocks-and-flows"
+        ],
+        "specialization": [],
+        "contrast": [],
+        "application-of": [],
+        "superseded-by": [],
+        "see-also": []
+      },
+      "cross_vault": [],
+      "sources_count": 2
+    },
+    {
+      "slug": "reinforcing-loop",
+      "title": "Reinforcing loop",
+      "domain": "systems-thinking",
+      "framing": "reference",
+      "status": "stable",
+      "created": "2026-07-06",
+      "last_reviewed": "2026-07-06",
+      "version": 1,
+      "tags": [
+        "loop-type"
+      ],
+      "links": {
+        "prerequisite": [],
+        "specialization": [
+          "feedback-loop"
+        ],
+        "contrast": [
+          "balancing-loop"
+        ],
+        "application-of": [],
+        "superseded-by": [],
+        "see-also": []
+      },
+      "cross_vault": [],
+      "sources_count": 2
+    },
+    {
+      "slug": "shifting-the-burden",
+      "title": "Shifting the burden",
+      "domain": "systems-thinking",
+      "framing": "discussion",
+      "status": "draft",
+      "created": "2026-07-06",
+      "last_reviewed": "2026-07-06",
+      "version": 1,
+      "tags": [
+        "archetype"
+      ],
+      "links": {
+        "prerequisite": [
+          "balancing-loop",
+          "reinforcing-loop"
+        ],
+        "specialization": [],
+        "contrast": [],
+        "application-of": [],
+        "superseded-by": [],
+        "see-also": []
+      },
+      "cross_vault": [],
+      "sources_count": 2
+    },
+    {
+      "slug": "stocks-and-flows",
+      "title": "Stocks and flows",
+      "domain": "systems-thinking",
+      "framing": "reference",
+      "status": "stable",
+      "created": "2026-07-06",
+      "last_reviewed": "2026-07-06",
+      "version": 1,
+      "tags": [
+        "foundational"
+      ],
+      "links": {
+        "prerequisite": [],
+        "specialization": [],
+        "contrast": [],
+        "application-of": [],
+        "superseded-by": [],
+        "see-also": []
+      },
+      "cross_vault": [],
+      "sources_count": 2
+    }
+  ],
+  "adjacency": {
+    "balancing-loop": {
+      "out": {
+        "specialization": [
+          "feedback-loop"
+        ],
+        "contrast": [
+          "reinforcing-loop"
+        ]
+      },
+      "in": {
+        "contrast": [
+          "reinforcing-loop"
+        ],
+        "prerequisite": [
+          "shifting-the-burden"
+        ]
+      }
+    },
+    "feedback-loop": {
+      "out": {
+        "prerequisite": [
+          "stocks-and-flows"
+        ]
+      },
+      "in": {
+        "specialization": [
+          "balancing-loop",
+          "reinforcing-loop"
+        ]
+      }
+    },
+    "reinforcing-loop": {
+      "out": {
+        "specialization": [
+          "feedback-loop"
+        ],
+        "contrast": [
+          "balancing-loop"
+        ]
+      },
+      "in": {
+        "contrast": [
+          "balancing-loop"
+        ],
+        "prerequisite": [
+          "shifting-the-burden"
+        ]
+      }
+    },
+    "shifting-the-burden": {
+      "out": {
+        "prerequisite": [
+          "balancing-loop",
+          "reinforcing-loop"
+        ]
+      },
+      "in": {}
+    },
+    "stocks-and-flows": {
+      "out": {},
+      "in": {
+        "prerequisite": [
+          "feedback-loop"
+        ]
+      }
+    }
+  },
+  "pending_seeds": [],
+  "violations": []
+}

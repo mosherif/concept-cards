@@ -1,0 +1,147 @@
+# _config.yaml
+# Vault-level configuration for the Concept Cards system.
+# Read by: concept-card-generator, concept-card-reviewer, concept-card-synthesizer.
+# scaffolding-version: 1
+
+# ---------------------------------------------------------------------------
+# Vault identity
+# ---------------------------------------------------------------------------
+
+vault:
+  name: systems-thinking-cards
+  domain: systems-thinking
+  description: >
+    Concept cards for systems thinking: stocks, flows, feedback, and the archetypes built from them.
+
+# The domain value above is the canonical string that every card in this vault
+# must carry in its `domain` frontmatter field. The reviewer skill rejects cards
+# whose domain field does not match. If a concept genuinely belongs to a different
+# domain, it belongs in a different vault (and can be linked via cross_vault).
+
+# ---------------------------------------------------------------------------
+# Cross-vault registrations
+# ---------------------------------------------------------------------------
+
+# Any cross_vault link in a card must name a vault registered here.
+# The reviewer skill rejects cross_vault entries whose `vault:` key is absent
+# from this list. Add an entry per external vault before creating links to it.
+
+cross_vaults: []
+
+# Schema for each entry when populated:
+#
+# cross_vaults:
+#   - name: systems-thinking           # Must match the `vault:` field in cross_vault links.
+#     description: >                   # Human-readable description of the vault's domain.
+#       Concept cards for systems thinking, feedback loops, and causal structure.
+#     path: ../systems-thinking-cards  # Relative path on disk. Optional; for local vaults only.
+#                                      # Omit for vaults that exist only as named references.
+
+# ---------------------------------------------------------------------------
+# Convention extensions
+# ---------------------------------------------------------------------------
+
+# Per-vault extensions to CARD_TEMPLATE.md conventions.
+# These extend but do not override the scaffolding defined in CARD_TEMPLATE.md
+# and LINK_VOCABULARY.md. If a conflict arises, the scaffolding files win.
+
+# link_extensions defines additional link types beyond the six in LINK_VOCABULARY.md.
+# Use only after a type has been proposed, observed in repeated use across multiple
+# cards, and ratified per LINK_VOCABULARY.md §11. Initially empty.
+link_extensions: []
+
+# Schema for each entry when populated:
+#
+# link_extensions:
+#   - name: motivated-by
+#     reading: "A is motivated by a concern or problem that B names"
+#     direction: "A → the concern"
+#     symmetric: false
+#     inverse: null
+#     notes: >
+#       Distinguishes causal motivation from structural application.
+#       Use when the target card names the problem, not the solution pattern.
+
+# tag_conventions lists tags that carry domain-specific meaning in this vault.
+# These are not graph edges (unlike links); they are search and filter aids.
+# Tagging a card with one of these signals something about its nature or usage.
+# Tags not in this list are still valid; this list documents the intentional ones.
+tag_conventions: []
+
+# Schema for each entry when populated. Define tags that carry meaning in this
+# vault's domain. Example from a software-design vault:
+#
+# tag_conventions:
+#   - name: anti-pattern
+#     description: >
+#       A named, recurring practice that is recognizably harmful. Cards with this
+#       tag describe something practitioners should learn to recognize and avoid.
+#   - name: heuristic
+#     description: >
+#       A rule of thumb that guides practice without being universally prescriptive.
+#       Heuristics have known failure modes; cards should surface them.
+#   - name: tradeoff
+#     description: >
+#       A concept that names a genuine tension between competing goods, where
+#       neither pole is unconditionally correct.
+
+# ---------------------------------------------------------------------------
+# Skill defaults
+# ---------------------------------------------------------------------------
+
+# Defaults applied by the concept-card-generator skill when the seed omits a field.
+# Seeds that specify a field override these defaults; they are not mandatory.
+generator_defaults:
+  framing: discussion     # Default framing. 'discussion' fits concepts that name tensions or tradeoffs.
+  status: draft           # All generated cards begin as drafts.
+  version: 1              # Initial semantic version.
+
+# Reviewer thresholds. The concept-card-reviewer skill uses these to decide
+# when to flag a card for human attention rather than resolving silently.
+reviewer_thresholds:
+  see_also_warn: 3        # Flag cards with more than this many see-also links.
+  prerequisite_chain: 2   # Flag prerequisite chains longer than this many hops.
+  pitfall_minimum: 2      # Flag cards with fewer than this many pitfall items.
+  example_minimum: 2      # Flag cards with fewer than this many examples.
+
+# Synthesizer settings. The concept-card-synthesizer uses these when scanning
+# the vault for structural patterns, gaps, and vocabulary failures.
+synthesizer:
+  link_density_warn: 0.05   # Flag if a card has fewer typed links per card in the vault
+                             # than this ratio (signals an isolated card).
+  see_also_cluster: 3        # Flag if 3+ cards share a see-also link to the same target
+                             # without a more specific link type (candidate new type).
+  orphan_warn: true          # Flag cards with zero incoming links from any other card.
+
+# ---------------------------------------------------------------------------
+# System mode
+# ---------------------------------------------------------------------------
+
+# Phase-gated system behaviors. The phase flag is system-wide and currently
+# governs one behavior; additional conservative-mode behaviors may attach to
+# the same flag in the future.
+#
+# Behaviors gated today:
+#   - Seed consumption (concept-card-generator Step 8.1):
+#       - testing: when a seed file at `proposals/new-cards/{name}.md` is
+#                  consumed by card generation, it is *moved* to
+#                  `proposals/new-cards/_consumed/{name}.md` rather than
+#                  deleted. The card's `seed.prompt` field still holds the
+#                  verbatim seed YAML per D9; the archive is a redundant
+#                  backup for early-vault validation.
+#       - stable:  the seed file is deleted on consumption. `seed.prompt`
+#                  is the sole durable record.
+#
+# Switch to 'stable' once the workflow has been validated and the archive
+# subdirectory's growth is no longer wanted.
+system:
+  phase: testing      # testing | stable
+
+# ---------------------------------------------------------------------------
+# Scaffolding version
+# ---------------------------------------------------------------------------
+
+# Bump this when any scaffolding file (CARD_TEMPLATE.md, LINK_VOCABULARY.md,
+# this file) increments its own scaffolding-version. Existing cards are not
+# automatically migrated; migration is intentional and tracked via git.
+scaffolding_version: 1
