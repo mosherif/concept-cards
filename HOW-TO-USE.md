@@ -37,9 +37,10 @@ extend and a human can trust — not a wiki (which drifts) and not a chat histor
   outputs), `docs/` (human guide), the three append-only logs (`changelog`,
   `issues-log`, `frictions-log`), `_config.yaml`, `CLAUDE.md`, and the
   auto-generated `_index.{md,json}` / `_orphans.md`.
-- **The four skills** (`.claude/commands/` in each vault, except the seed skill,
-  which runs producer-side in whatever conversation surfaces the concept — see
-  [`SEED-FORMAT.md`](SEED-FORMAT.md) for the artifact it produces):
+- **The four skills** (three vault-side in `.claude/commands/`; the seed skill
+  runs producer-side in whatever conversation surfaces the concept — it lives at
+  [`skills/concept-card-seed/`](skills/concept-card-seed/SKILL.md) and its output
+  is specified in [`SEED-FORMAT.md`](SEED-FORMAT.md)):
   - `concept-card-seed` — turns a surfaced concept into a seed artifact (in any
     conversation; strict mode — produces *only* the seed).
   - `concept-card-generator` — turns one seed into one draft card.

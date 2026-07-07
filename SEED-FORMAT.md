@@ -2,7 +2,7 @@
 
 A **seed** is the artifact that feeds the `concept-card-generator` skill: a small YAML block capturing a concept worth committing to a vault, authored at the moment the concept surfaces in a conversation. Seeds exist so that card generation is a *deliberate, single-card* act (D2) with durable provenance (D9) — the seed YAML is preserved verbatim inside the generated card's `seed.prompt` frontmatter, forever.
 
-You can produce seeds with an authoring skill in any conversation, or write them by hand. Either way, the generator consumes the same schema.
+You can produce seeds with the [`concept-card-seed` skill](skills/concept-card-seed/SKILL.md) in any conversation (it runs producer-side — install it as a user skill in claude.ai/Claude Code, not in the vault), or write them by hand. Either way, the generator consumes the same schema.
 
 ## Schema
 
